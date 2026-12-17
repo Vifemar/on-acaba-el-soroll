@@ -1,0 +1,170 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+const poemes = (await getCollection("poesia"))
+    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const formatData = (data: Date) =>
+    data.toLocaleDateString("ca-ES", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+---
+
+<Layout
+    title="Poesia · On acaba el soroll"
+    description="Versos, silencis i altres maneres de dir les coses."
+>
+    <main class="pagina-poesia">
+
+        <header class="cap-poesia">
+
+            <p class="etiqueta-poesia">POESIA</p>
+
+            <h1>Allò que el silenci<br />no sap dir</h1>
+
+            <p class="introduccio-poesia">
+                Hi ha coses que la prosa no acaba d'explicar.
+                Potser perquè algunes emocions necessiten
+                també l'espai en blanc entre les paraules.
+            </p>
+
+        </header>
+
+        <section class="llista-poesia">
+
+            {poemes.length === 0 ? (
+
+                <p class="sense-poemes">
+                    Encara no hi ha cap poema publicat.
+                </p>
+
+            ) : (
+
+                poemes.map((poema) => (
+
+                    <article class="targeta-poema">
+
+                        <p class="meta-poema">
+                            {formatData(poema.data.date)}
+                            · {poema.data.category}
+                        </p>
+
+                        <h2>
+                            <a href={`/poesia/${poema.id}/`}>
+                                {poema.data.title}
+                            </a>
+                        </h2>
+
+                        {poema.data.description && (
+                            <p class="descripcio-poema">
+                                {poema.data.description}
+                            </p>
+                        )}
+
+                        <a
+                            class="llegir-poema"
+                            href={`/poesia/${poema.id}/`}
+                        >
+                            Llegir el poema →
+                        </a>
+
+                        {poema.data.audio && (
+                            <span class="pero-sonor">
+                                · Versió recitada disponible
+                            </span>
+                        )}
+
+                    </article>
+
+                ))
+
+            )}
+
+        </section>
+
+    </main>
+</Layout>
+
+<style>
+
+    .pagina-poesia {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 5rem;
+    }
+
+    .cap-poesia {
+        text-align: center;
+        padding: 2rem 0 3.5rem;
+    }
+
+    .etiqueta-poesia {
+        font-size: 0.75rem;
+        letter-spacing: 0.25em;
+        opacity: 0.6;
+    }
+
+    .cap-poesia h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(2.2rem, 5vw, 3.6rem);
+        font-weight: normal;
+        line-height: 1.2;
+        margin: 1.5rem 0;
+    }
+
+    .introduccio-poesia {
+        max-width: 480px;
+        margin: 1rem auto;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        font-style: italic;
+        opacity: 0.75;
+    }
+
+    .targeta-poema {
+        padding: 2rem 0;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    }
+
+    .targeta-poema h2 {
+        font-family: Georgia, serif;
+        font-size: 1.8rem;
+        font-weight: normal;
+        margin: 0.5rem 0 1rem;
+    }
+
+    .targeta-poema h2 a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .meta-poema {
+        font-size: 0.8rem;
+        opacity: 0.6;
+    }
+
+    .descripcio-poema {
+        line-height: 1.7;
+        opacity: 0.8;
+    }
+
+    .llegir-poema {
+        display: inline-block;
+        margin-top: 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .pero-sonor {
+        font-size: 0.8rem;
+        opacity: 0.6;
+    }
+
+    .sense-poemes {
+        text-align: center;
+        opacity: 0.6;
+    }
+
+</style>
