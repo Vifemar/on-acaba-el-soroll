@@ -27,9 +27,9 @@ const {
         content={description}
     />
 
-    <link
-        rel="canonical"
-        href="https://onacabaelsoroll.cat/"
+   <link
+    rel="canonical"
+    href={new URL(Astro.url.pathname, "https://onacabaelsoroll.cat").href}
     />
 
     <!-- Favicon -->
@@ -42,9 +42,9 @@ const {
 
     <!-- Open Graph -->
 
-    <meta
-        property="og:type"
-        content="website"
+   <meta
+    property="og:url"
+    content={new URL(Astro.url.pathname, "https://onacabaelsoroll.cat").href}
     />
 
     <meta
