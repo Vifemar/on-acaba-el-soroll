@@ -1,0 +1,219 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+
+    const poemes = await getCollection("poesia");
+
+    return poemes.map((poema) => ({
+        params: {
+            id: poema.id
+        },
+        props: {
+            poema
+        }
+    }));
+}
+
+const { poema } = Astro.props;
+const { Content } = await render(poema);
+
+const data = poema.data.date.toLocaleDateString("ca-ES", {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+});
+---
+
+<Layout
+    title={`${poema.data.title} · On acaba el soroll`}
+    description={poema.data.description || poema.data.title}
+>
+
+    <main class="pagina-poema">
+
+        <nav class="tornar-poesia">
+            <a href="/poesia/">← Tornar a Poesia</a>
+        </nav>
+
+        <article>
+
+            <header class="cap-poema">
+
+                <p class="etiqueta-poema">
+                    POESIA · {poema.data.category}
+                </p>
+
+                <h1>{poema.data.title}</h1>
+
+                <p class="data-poema">{data}</p>
+
+            </header>
+
+            {poema.data.image && (
+
+                <figure class="imatge-poema">
+                    <img
+                        src={poema.data.image}
+                        alt={poema.data.title}
+                    />
+                </figure>
+
+            )}
+
+            {poema.data.audio && (
+
+                <section class="recitacio-poema">
+
+                    <p>
+                        Escoltar el poema
+
+                        {poema.data.audioDuration && (
+                            <> · {poema.data.audioDuration}</>
+                        )}
+                    </p>
+
+                    <audio controls preload="metadata">
+                        <source src={poema.data.audio} />
+                        El teu navegador no permet reproduir
+                        aquest àudio.
+                    </audio>
+
+                </section>
+
+            )}
+
+            <div class="versos">
+                <Content />
+            </div>
+
+            <footer class="peu-poema">
+
+                <p class="autor-poema">
+                    Vicent Ferrero Martínez
+                </p>
+
+                {poema.data.tags.length > 0 && (
+
+                    <div class="etiquetes-poema">
+
+                        {poema.data.tags.map((tag) => (
+                            <span>#{tag}</span>
+                        ))}
+
+                    </div>
+
+                )}
+
+            </footer>
+
+        </article>
+
+    </main>
+
+</Layout>
+
+<style>
+
+    .pagina-poema {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 5rem;
+    }
+
+    .tornar-poesia {
+        font-size: 0.85rem;
+        margin-bottom: 3rem;
+        opacity: 0.7;
+    }
+
+    .cap-poema {
+        text-align: center;
+        margin-bottom: 3.5rem;
+    }
+
+    .etiqueta-poema {
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        opacity: 0.6;
+    }
+
+    .cap-poema h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: normal;
+        line-height: 1.2;
+        margin: 1.5rem 0;
+    }
+
+    .data-poema {
+        font-size: 0.85rem;
+        opacity: 0.6;
+    }
+
+    .imatge-poema {
+        margin: 0 auto 3rem;
+    }
+
+    .imatge-poema img {
+        display: block;
+        width: 100%;
+        max-height: 500px;
+        object-fit: cover;
+    }
+
+    .versos {
+        max-width: 560px;
+        margin: 0 auto;
+        font-family: Georgia, serif;
+        font-size: clamp(1.05rem, 3vw, 1.3rem);
+        line-height: 1.9;
+        overflow-wrap: break-word;
+    }
+
+    .versos :global(p) {
+        white-space: pre-line;
+        margin: 0 0 2rem;
+        text-align: left;
+    }
+
+    .recitacio-poema {
+        max-width: 560px;
+        margin: 0 auto 3rem;
+    }
+
+    .recitacio-poema p {
+        font-size: 0.85rem;
+        opacity: 0.7;
+    }
+
+    .recitacio-poema audio {
+        width: 100%;
+    }
+
+    .peu-poema {
+        max-width: 560px;
+        margin: 3rem auto 0;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(128, 128, 128, 0.2);
+    }
+
+    .autor-poema {
+        font-family: Georgia, serif;
+        font-style: italic;
+        text-align: right;
+        opacity: 0.8;
+    }
+
+    .etiquetes-poema {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 2rem;
+        font-size: 0.8rem;
+        opacity: 0.6;
+    }
+
+</style>
