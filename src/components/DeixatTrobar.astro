@@ -1,0 +1,97 @@
+---
+import { getCollection } from "astro:content";
+
+const entrades = await getCollection("entrades");
+const poemes = await getCollection("poesia");
+
+const textos = [
+    ...entrades.map(entrada => `/entrades/${entrada.id}/`),
+    ...poemes.map(poema => `/poesia/${poema.id}/`)
+];
+---
+
+{textos.length > 0 && (
+
+    <section class="deixat-trobar">
+
+        <h2>Deixa't trobar</h2>
+
+        <p>
+            Potser hi ha unes paraules que necessitaves llegir hui
+            i encara no ho sabies.
+        </p>
+
+        <a
+            id="text-a-latzar"
+            class="boto-atzar"
+            href={textos[0]}
+            data-textos={JSON.stringify(textos)}
+        >
+            Descobrix un text a l'atzar →
+        </a>
+
+    </section>
+
+)}
+
+<script>
+
+    const boto = document.getElementById("text-a-latzar");
+
+    boto?.addEventListener("click", (event) => {
+
+        const textos = JSON.parse(boto.dataset.textos || "[]");
+
+        if (textos.length === 0) return;
+
+        event.preventDefault();
+
+        const index = Math.floor(Math.random() * textos.length);
+
+        window.location.assign(textos[index]);
+
+    });
+
+</script>
+
+<style>
+
+    .deixat-trobar {
+        text-align: center;
+        padding: 3rem 1.5rem;
+        margin: 3rem 0;
+        border-top: 1px solid rgba(128, 128, 128, 0.25);
+        border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+    }
+
+    .deixat-trobar h2 {
+        font-family: Georgia, serif;
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: normal;
+    }
+
+    .deixat-trobar p {
+        max-width: 430px;
+        margin: 1.2rem auto;
+        font-family: Georgia, serif;
+        font-style: italic;
+        line-height: 1.8;
+        opacity: 0.75;
+    }
+
+    .boto-atzar {
+        display: inline-block;
+        padding: 0.8rem 1.4rem;
+        margin-top: 1rem;
+        border: 1px solid currentColor;
+        color: inherit;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: opacity 0.2s ease;
+    }
+
+    .boto-atzar:hover {
+        opacity: 0.6;
+    }
+
+</style>
