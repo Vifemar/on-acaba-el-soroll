@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
+import DeixatTrobar from "../components/DeixatTrobar.astro";
 
 const entrades = (await getCollection("entrades"))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -51,7 +52,7 @@ const formatData = (data) =>
             </section>
         )}
 
-
+<DeixatTrobar />
         {ultimes.length > 0 && (
             <section class="ultims">
 
