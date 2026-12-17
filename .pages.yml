@@ -1,0 +1,214 @@
+media:
+  input: public/uploads
+  output: /uploads
+
+content:
+
+  - name: pagines
+    label: Pàgines
+    type: group
+    items:
+
+      - name: aquest-lloc
+        label: Aquest lloc
+        type: file
+        path: src/content/pagines/aquest-lloc.md
+        fields:
+          - { name: title, label: Títol, type: string, required: true }
+          - { name: label, label: Etiqueta, type: string, required: true }
+          - { name: body, label: Text, type: rich-text }
+
+      - name: sobre-mi
+        label: Sobre mi
+        type: file
+        path: src/content/pagines/sobre-mi.md
+        fields:
+          - { name: title, label: Títol, type: string, required: true }
+          - { name: label, label: Etiqueta, type: string, required: true }
+          - { name: body, label: Text, type: rich-text }
+
+  - name: entrades
+    label: Entrades
+    type: collection
+    path: src/content/entrades
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, category, date]
+    fields:
+
+      - name: title
+        label: Títol
+        type: string
+        required: true
+
+      - name: date
+        label: Data de publicació
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+
+      - name: category
+        label: Categoria
+        type: select
+        required: true
+        options:
+          values:
+            - Dins
+            - Vincles
+            - Absències
+            - El món
+            - Pensament
+            - Fragments
+
+      - name: tags
+        label: Etiquetes
+        type: string
+        list: true
+        default: []
+
+      - name: description
+        label: Descripció
+        type: text
+        required: true
+
+      - name: image
+        label: Imatge principal
+        type: image
+
+      - name: story_text
+        label: Frase per a Story
+        type: text
+
+      - name: audio
+        label: Versió sonora
+        type: file
+        options:
+          categories: [audio]
+          maxsize: 25MB
+
+      - name: audioDuration
+        label: Duració de l'àudio
+        type: string
+
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: poesia
+    label: Poesia
+    type: collection
+    path: src/content/poesia
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, category, date]
+    fields:
+
+      - name: title
+        label: Títol
+        type: string
+        required: true
+
+      - name: date
+        label: Data de publicació
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+
+      - name: category
+        label: Categoria
+        type: select
+        required: true
+        options:
+          values:
+            - Dins
+            - Vincles
+            - Absències
+            - El món
+            - Pensament
+            - Fragments
+
+      - name: tags
+        label: Etiquetes
+        type: string
+        list: true
+        default: []
+
+      - name: description
+        label: Descripció
+        type: text
+
+      - name: image
+        label: Imatge principal
+        type: image
+
+      - name: story_text
+        label: Frase per a Story
+        type: text
+
+      - name: audio
+        label: Versió sonora
+        type: file
+        options:
+          categories: [audio]
+          maxsize: 25MB
+
+      - name: audioDuration
+        label: Duració de l'àudio
+        type: string
+
+      - name: body
+        label: Poema
+        type: code
+        options:
+          format: markdown
+
+  - name: arxius-sonors
+    label: Arxius sonors
+    type: collection
+    path: src/content/arxius-sonors
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, duration]
+    fields:
+
+      - name: title
+        label: Títol
+        type: string
+        required: true
+
+      - name: date
+        label: Data de publicació
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+
+      - name: description
+        label: Descripció
+        type: text
+        required: true
+
+      - name: audio
+        label: Arxiu d'àudio
+        type: file
+        required: true
+        options:
+          categories: [audio]
+          maxsize: 25MB
+
+      - name: duration
+        label: Duració
+        type: string
+
+      - name: relatedEntry
+        label: Entrada relacionada
+        type: string
+
+      - name: body
+        label: Transcripció o text complementari
+        type: rich-text
