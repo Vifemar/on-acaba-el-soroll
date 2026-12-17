@@ -200,3 +200,84 @@ collections:
         name: "body"
         widget: "markdown"
         required: false
+        
+          - name: "poesia"
+    label: "Poesia"
+    label_singular: "Poema"
+
+    folder: "src/content/poesia"
+    create: true
+
+    extension: "md"
+    format: "frontmatter"
+
+    slug: "{{slug}}"
+
+    summary: "{{title}} · {{date}}"
+
+    editor:
+      preview: false
+
+    fields:
+
+      - label: "Títol"
+        name: "title"
+        widget: "string"
+
+      - label: "Data de publicació"
+        name: "date"
+        widget: "datetime"
+        date_format: "DD/MM/YYYY"
+        time_format: false
+        format: "YYYY-MM-DD"
+        default: "{{now}}"
+
+      - label: "Categoria"
+        name: "category"
+        widget: "select"
+        options:
+          - "Dins"
+          - "Vincles"
+          - "Absències"
+          - "El món"
+          - "Pensament"
+          - "Fragments"
+
+      - label: "Etiquetes"
+        name: "tags"
+        widget: "list"
+        required: false
+
+      - label: "Descripció"
+        name: "description"
+        widget: "text"
+        required: false
+
+      - label: "Imatge principal"
+        name: "image"
+        widget: "image"
+        required: false
+        choose_url: false
+
+      - label: "Frase per a Story"
+        name: "story_text"
+        widget: "text"
+        required: false
+
+      - label: "Versió sonora"
+        name: "audio"
+        widget: "file"
+        required: false
+        choose_url: false
+
+      - label: "Duració de l'àudio"
+        name: "audioDuration"
+        widget: "string"
+        required: false
+
+      - label: "Poema"
+        name: "body"
+        widget: "markdown"
+        modes:
+          - "raw"
+          - "rich_text"
