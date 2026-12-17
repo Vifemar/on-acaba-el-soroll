@@ -55,13 +55,6 @@ const data = poema.data.date.toLocaleDateString("ca-ES", {
     </p>
 )}
 
-{poema.data.tags.length > 0 && (
-    <div class="etiquetes-cap-poema">
-        {poema.data.tags.map((tag) => (
-            <span>#{tag}</span>
-        ))}
-    </div>
-)}
 
             </header>
 
@@ -183,7 +176,7 @@ const data = poema.data.date.toLocaleDateString("ca-ES", {
     margin: 0 auto;
     font-family: Georgia, serif;
     font-size: clamp(1.05rem, 3vw, 1.3rem);
-    line-height: 1.5;
+    line-height: 1.4;
     overflow-wrap: break-word;
     }
 
