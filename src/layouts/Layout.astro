@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import DeixatTrobar from "../components/DeixatTrobar.astro";
 
 const {
     title = "On acaba el soroll",
@@ -163,6 +164,9 @@ const {
 
     <slot />
 
+{Astro.url.pathname !== "/" && (
+    <DeixatTrobar />
+)}
 
     <footer>
 
