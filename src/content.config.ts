@@ -10,7 +10,6 @@ const entrades = defineCollection({
 
     schema: z.object({
         title: z.string(),
-
         date: z.coerce.date(),
 
         category: z.enum([
@@ -60,8 +59,38 @@ const arxiusSonors = defineCollection({
     })
 });
 
+const poesia = defineCollection({
+    loader: glob({
+        pattern: "**/*.md",
+        base: "./src/content/poesia"
+    }),
+
+    schema: z.object({
+        title: z.string(),
+        date: z.coerce.date(),
+
+        category: z.enum([
+            "Dins",
+            "Vincles",
+            "Absències",
+            "El món",
+            "Pensament",
+            "Fragments"
+        ]),
+
+        tags: z.array(z.string()).default([]),
+
+        description: z.string().optional(),
+        image: z.string().optional(),
+        story_text: z.string().optional(),
+        audio: z.string().optional(),
+        audioDuration: z.string().optional()
+    })
+});
+
 export const collections = {
     entrades,
     pagines,
-    arxiusSonors
+    arxiusSonors,
+    poesia
 };
