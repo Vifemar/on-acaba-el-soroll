@@ -201,7 +201,7 @@ collections:
         widget: "markdown"
         required: false
         
-          - name: "poesia"
+  - name: "poesia"
     label: "Poesia"
     label_singular: "Poema"
 
