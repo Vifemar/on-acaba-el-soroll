@@ -2,6 +2,8 @@
 title: Estàs en tot
 date: 2026-12-17
 category: Vincles
+tags:
+  - nostalgia
 description: Estàs en massa coses que no puc evitar
 ---
 Estàs en la llum que entra de matí \
