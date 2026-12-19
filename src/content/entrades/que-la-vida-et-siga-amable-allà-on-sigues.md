@@ -4,10 +4,10 @@ date: 2026-12-19
 category: Vincles
 description: "Trobar refugi en la felicitat de qui estimes, encara que no en formes part. "
 ---
-
 Durant molt de temps vaig pensar que el que em mantenia dempeus era l'esperança de tornar a trobar-te. Amb el temps he entés que potser era una cosa molt més senzilla: imaginar-te feliç. Hi ha llums que no necessiten il·luminar-nos directament per a recordar-nos que, més enllà de la nostra foscor, el món continua existint.
 
-Pensar que, en algun lloc del món, continuaves rient d'aquella manera tan teua, que hi havia matins en què et despertaves sense cap pes al pit, que encara et sorprenien les coses menudes. Imaginar que algú escoltava les teues històries, que coneixia els teus silencis i que sabia distingir, entre totes les teues maneres de somriure, aquella que naixia de la felicitat més absoluta. Que algú havia aprés la geografia dels teus gestos, els camins que conduïen a la teua tendresa i els refugis on t'amagaves quan el món es tornava massa sorollós.
+Pensar que, en algun lloc del món, continuaves rient d'aquella manera tan teua, que hi havia matins en què et despertaves sense cap pes al pit, que encara et sorprenien les coses menudes. Imaginar que algú escoltava les teues històries, que coneixia els teus silencis i que sabia distingir, entre totes les teues maneres de somriure, aquella que naixia de la felicitat més absoluta. Que algú havia aprés la geografia dels teus gestos, els camins que conduïen a la teua tendresa i els refugis on t'amagaves quan el món es tornava massa sorollós. 
+I, alhora, saber que hi havia històries de les quals només jo coneixia tots els matisos, silencis que només jo sabia d'on venien i paraules aparentment insignificants que, entre nosaltres, contenien universos sencers.  Una mena de llengua que només nosaltres sabíem parlar i que, potser, ja no tornarem a parlar amb ningú.
 
 No et diré que no em dolia imaginar-ho. Hi havia una crueltat estranya en trobar consol en la mateixa imatge que em recordava la teua absència. Era com contemplar, des del fred del carrer, la llum encesa d'una casa que un dia havies sentit teua. Saber que ja no podies entrar-hi i, tanmateix, alegrar-te que a dins ningú passara fred.
 
