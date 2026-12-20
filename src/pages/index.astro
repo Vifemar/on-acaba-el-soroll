@@ -21,7 +21,7 @@ const poesia = (await getCollection("poesia")).map((item) => ({
 const arxiusSonors = (await getCollection("arxiusSonors")).map((item) => ({
     ...item,
     tipus: "audio",
-    url: `/arxius-sonors/${item.id}/`,
+    url: "/arxius-sonors/",
     categoria: "Arxius sonors"
 }));
 
