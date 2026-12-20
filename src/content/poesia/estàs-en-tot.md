@@ -1,6 +1,6 @@
 ---
 title: Estàs en tot
-date: 2026-12-17
+date: 2026-10-15
 category: Vincles
 tags:
   - nostalgia
