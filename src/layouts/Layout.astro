@@ -1,3 +1,4 @@
+
 ---
 import "../styles/global.css";
 import DeixatTrobar from "../components/DeixatTrobar.astro";
@@ -105,12 +106,6 @@ const {
         content="https://onacabaelsoroll.cat/og-image.jpg"
     />
 
-    <!-- Netlify Identity -->
-
-    <script
-        src="https://identity.netlify.com/v1/netlify-identity-widget.js">
-    </script>
-
 </head>
 
 <body>
@@ -161,7 +156,6 @@ const {
 
     </header>
 
-
     <slot />
 
 {Astro.url.pathname !== "/" && (
@@ -176,31 +170,6 @@ const {
 
     </footer>
 
-
-    <!-- Gestió de Netlify Identity -->
-
-    <script is:inline>
-    if (window.netlifyIdentity) {
-
-        window.netlifyIdentity.on("init", () => {
-
-            const hash = window.location.hash;
-
-            if (
-                hash.includes("invite_token") ||
-                hash.includes("confirmation_token")
-            ) {
-                window.netlifyIdentity.open();
-            }
-
-        });
-
-        window.netlifyIdentity.on("login", () => {
-            window.location.href = "/admin/";
-        });
-
-    }
-</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "346d6bcbada74e10947da802c4bb7bcf"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 
