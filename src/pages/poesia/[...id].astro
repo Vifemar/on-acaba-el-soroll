@@ -240,4 +240,30 @@ const data = poema.data.date.toLocaleDateString("ca-ES", {
     font-size: 0.8rem;
     opacity: 0.7;
 }
+@media (max-width: 600px) {
+
+    .pagina-poema {
+        padding: 2rem 0.75rem 3rem;
+    }
+
+    .versos {
+        font-size: clamp(0.85rem, 3.8vw, 1rem);
+        line-height: 1.5;
+        max-width: 100%;
+    }
+
+    .versos :global(p) {
+        font-size: inherit;
+        margin-bottom: 1.2rem;
+    }
+
+    .cap-poema h1 {
+        font-size: clamp(1.7rem, 6vw, 2.4rem);
+    }
+
+    .descripcio-poema {
+        font-size: 0.9rem;
+    }
+
+}
 </style>
