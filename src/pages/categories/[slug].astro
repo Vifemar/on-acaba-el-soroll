@@ -1,3 +1,4 @@
+
 ---
 import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
@@ -50,7 +51,24 @@ export function getStaticPaths() {
 const { categoria } = Astro.props;
 
 const entrades = (await getCollection("entrades"))
-    .filter((entrada) => entrada.data.category === categoria.nom)
+    .map((item) => ({
+        ...item,
+        tipus: "entrada",
+        url: `/entrades/${item.id}/`
+    }));
+
+const poemes = (await getCollection("poesia"))
+    .map((item) => ({
+        ...item,
+        tipus: "poesia",
+        url: `/poesia/${item.id}/`
+    }));
+
+const publicacions = [
+    ...entrades,
+    ...poemes
+]
+    .filter((item) => item.data.category === categoria.nom)
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 const formatData = (data) =>
@@ -81,7 +99,7 @@ const formatData = (data) =>
 
         <section class="llista-categoria">
 
-            {entrades.length === 0 ? (
+            {publicacions.length === 0 ? (
 
                 <p class="categoria-buida">
                     Encara no hi ha textos en este lloc.
@@ -89,7 +107,7 @@ const formatData = (data) =>
 
             ) : (
 
-                entrades.map((entrada) => (
+                publicacions.map((entrada) => (
 
                     <article class="resum">
 
@@ -99,8 +117,14 @@ const formatData = (data) =>
 
                         <div class="contingut-resum">
 
+                            {entrada.tipus === "poesia" && (
+                                <p class="tipus-poesia">
+                                    POESIA
+                                </p>
+                            )}
+
                             <h3>
-                                <a href={`/entrades/${entrada.id}/`}>
+                                <a href={entrada.url}>
                                     {entrada.data.title}
                                 </a>
                             </h3>
@@ -126,3 +150,15 @@ const formatData = (data) =>
     </main>
 
 </Layout>
+
+<style>
+
+    .tipus-poesia {
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        opacity: 0.65;
+        margin: 0 0 0.4rem;
+    }
+
+</style>
