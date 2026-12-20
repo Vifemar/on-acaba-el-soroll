@@ -1,13 +1,38 @@
+
 ---
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import DeixatTrobar from "../components/DeixatTrobar.astro";
 
-const entrades = (await getCollection("entrades"))
-    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const entrades = (await getCollection("entrades")).map((item) => ({
+    ...item,
+    tipus: "entrada",
+    url: `/entrades/${item.id}/`,
+    categoria: item.data.category
+}));
 
-const destacada = entrades[0];
-const ultimes = entrades.slice(1, 6);
+const poesia = (await getCollection("poesia")).map((item) => ({
+    ...item,
+    tipus: "poesia",
+    url: `/poesia/${item.id}/`,
+    categoria: `Poesia · ${item.data.category}`
+}));
+
+const arxiusSonors = (await getCollection("arxiusSonors")).map((item) => ({
+    ...item,
+    tipus: "audio",
+    url: `/arxius-sonors/${item.id}/`,
+    categoria: "Arxius sonors"
+}));
+
+const publicacions = [
+    ...entrades,
+    ...poesia,
+    ...arxiusSonors
+].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const destacada = publicacions[0];
+const ultimes = publicacions.slice(1, 6);
 
 const formatData = (data) =>
     data.toLocaleDateString("ca-ES", {
@@ -25,11 +50,11 @@ const formatData = (data) =>
             <section class="destacada">
 
                 <p class="categoria">
-                    {destacada.data.category}
+                    {destacada.categoria}
                 </p>
 
                 <h2>
-                    <a href={`/entrades/${destacada.id}/`}>
+                    <a href={destacada.url}>
                         {destacada.data.title}
                     </a>
                 </h2>
@@ -44,20 +69,21 @@ const formatData = (data) =>
 
                 <a
                     class="llegir"
-                    href={`/entrades/${destacada.id}/`}
+                    href={destacada.url}
                 >
-                    Llegir →
+                    {destacada.tipus === "audio" ? "Escoltar →" : "Llegir →"}
                 </a>
 
             </section>
         )}
 
-<DeixatTrobar />
+        <DeixatTrobar />
+
         {ultimes.length > 0 && (
             <section class="ultims">
 
                 <p class="seccio-titol">
-                    ÚLTIMS TEXTOS
+                    ÚLTIMES PUBLICACIONS
                 </p>
 
                 {ultimes.map((entrada) => (
@@ -71,11 +97,11 @@ const formatData = (data) =>
                         <div class="contingut-resum">
 
                             <p class="categoria">
-                                {entrada.data.category}
+                                {entrada.categoria}
                             </p>
 
                             <h3>
-                                <a href={`/entrades/${entrada.id}/`}>
+                                <a href={entrada.url}>
                                     {entrada.data.title}
                                 </a>
                             </h3>
