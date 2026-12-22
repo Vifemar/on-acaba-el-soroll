@@ -1,0 +1,201 @@
+
+<section class="subscripcio">
+    <p class="etiqueta">QUEDAR-NOS A PROP</p>
+
+    <h2>Quan el silenci es fa paraula</h2>
+
+    <p class="introduccio">
+        Si vols rebre les noves publicacions d'On acaba el soroll,
+        deixa'm la teua adreça electrònica.
+    </p>
+
+    <form id="formulari-subscripcio">
+        <div class="camps">
+            <input
+                type="email"
+                name="email"
+                placeholder="La teua adreça electrònica"
+                aria-label="Adreça electrònica"
+                autocomplete="email"
+                required
+            />
+            <button type="submit">Subscriu-me</button>
+        </div>
+
+        <label class="consentiment">
+            <input type="checkbox" name="consentiment" required />
+            Accepte rebre les noves publicacions per correu electrònic.
+        </label>
+
+        <p id="missatge-subscripcio" role="status" aria-live="polite"></p>
+    </form>
+
+    <p class="nota">
+        Sense publicitat. Sense soroll. Només paraules.
+    </p>
+
+    <p class="baixa">
+        Pots donar-te de baixa en qualsevol moment.
+    </p>
+</section>
+
+<style>
+    .subscripcio {
+        max-width: 720px;
+        margin: 90px auto 30px;
+        padding: 45px 20px;
+        border-top: 1px solid rgba(120, 110, 95, 0.25);
+        text-align: center;
+    }
+
+    .etiqueta {
+        font-size: 0.7rem;
+        letter-spacing: 0.22em;
+        opacity: 0.65;
+    }
+
+    h2 {
+        font-size: clamp(1.6rem, 4vw, 2rem);
+        font-weight: normal;
+        margin: 20px 0;
+    }
+
+    .introduccio {
+        max-width: 500px;
+        margin: 0 auto 28px;
+        line-height: 1.7;
+        opacity: 0.85;
+    }
+
+    .camps {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    input[type="email"] {
+        flex: 1;
+        min-width: 0;
+        padding: 14px;
+        background: transparent;
+        border: 1px solid #b9b4a9;
+        border-radius: 2px;
+        font: inherit;
+        color: inherit;
+    }
+
+    button {
+        padding: 14px 22px;
+        background: #393630;
+        color: #f5f2eb;
+        border: none;
+        border-radius: 2px;
+        font: inherit;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    button:hover {
+        background: #575249;
+    }
+
+    button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+    }
+
+    .consentiment {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 15px;
+        font-size: 0.78rem;
+        opacity: 0.8;
+    }
+
+    .nota {
+        margin-top: 25px;
+        font-style: italic;
+        font-size: 0.9rem;
+        opacity: 0.7;
+    }
+
+    .baixa {
+        font-size: 0.75rem;
+        opacity: 0.65;
+    }
+
+    #missatge-subscripcio {
+        font-size: 0.9rem;
+        margin-top: 15px;
+    }
+
+    @media (max-width: 600px) {
+        .subscripcio {
+            margin-top: 50px;
+            padding: 35px 10px;
+        }
+
+        .camps {
+            flex-direction: column;
+        }
+
+        .consentiment {
+            text-align: left;
+        }
+    }
+</style>
+
+<script>
+    const formulari = document.querySelector<HTMLFormElement>(
+        "#formulari-subscripcio"
+    );
+
+    const missatge = document.querySelector<HTMLElement>(
+        "#missatge-subscripcio"
+    );
+
+    formulari?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!missatge || !formulari) return;
+
+        const dades = new FormData(formulari);
+        const boto = formulari.querySelector("button");
+
+        if (boto) boto.disabled = true;
+
+        missatge.textContent = "Processant la subscripció…";
+
+        try {
+            const resposta = await fetch("/api/subscribe", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: dades.get("email"),
+                    consentiment: dades.get("consentiment") === "on"
+                })
+            });
+
+            if (!resposta.ok) {
+                throw new Error("Error de subscripció");
+            }
+
+            missatge.textContent =
+                "Revisa el teu correu per confirmar la subscripció.";
+
+            formulari.reset();
+
+        } catch {
+            missatge.textContent =
+                "No s'ha pogut completar la sol·licitud. Torna-ho a intentar més tard.";
+        } finally {
+            if (boto) boto.disabled = false;
+        }
+    });
+</script>
