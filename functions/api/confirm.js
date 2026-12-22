@@ -144,6 +144,37 @@ export async function onRequestGet({ request, env }) {
     }
 }
 
+async function sincronitzarResend(env, email) {
+    const resposta = await fetch(
+        "https://api.resend.com/contacts",
+        {
+            method: "POST",
+            headers: {
+                "Authorization":
+                    "Bearer " + env.RESEND_CONTACTS_API_KEY,
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: email,
+                unsubscribed: false,
+                segments: [
+                    { id: env.RESEND_SEGMENT_ID }
+                ]
+            })
+        }
+    );
+
+    if (!resposta.ok) {
+        console.error(
+            "Error de sincronització amb Resend:",
+            resposta.status
+        );
+        return false;
+    }
+
+    return true;
+}
+
 export async function onRequestPost({ request, env }) {
     try {
         const data = await request.formData();
@@ -154,19 +185,45 @@ export async function onRequestPost({ request, env }) {
         const tokenHash = await hash(token);
         const now = Date.now();
 
-        const result = await env.DB.prepare(`
+        const subscription = await env.DB.prepare(`
             UPDATE subscriptions
             SET status = 'confirmed',
                 confirmed_at = ?,
                 token_hash = NULL,
                 expires_at = NULL,
-                unsubscribed_at = NULL
+                unsubscribed_at = NULL,
+                resend_synced_at = NULL
             WHERE token_hash = ?
               AND status = 'pending'
               AND expires_at > ?
-        `).bind(now, tokenHash, now).run();
+            RETURNING id, email
+        `).bind(now, tokenHash, now).first();
 
-        if (!result.meta.changes) return invalid();
+        if (!subscription) return invalid();
+
+        try {
+            const sincronitzat = await sincronitzarResend(
+                env,
+                subscription.email
+            );
+
+            if (sincronitzat) {
+                await env.DB.prepare(`
+                    UPDATE subscriptions
+                    SET resend_synced_at = ?
+                    WHERE id = ?
+                      AND status = 'confirmed'
+                `).bind(
+                    Date.now(),
+                    subscription.id
+                ).run();
+            }
+
+        } catch {
+            console.error(
+                "Sincronització amb Resend pendent"
+            );
+        }
 
         return pagina(
             "Gràcies per quedar-te a prop",
