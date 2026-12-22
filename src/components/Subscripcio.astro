@@ -27,6 +27,16 @@
             Accepte rebre les noves publicacions per correu electrònic.
         </label>
 
+        <div class="verificacio">
+            <div
+                class="cf-turnstile"
+                data-sitekey="0x4AAAAAAG8qHLE8ecDjgdS9"
+                data-theme="light"
+                data-language="auto"
+                data-appearance="interaction-only"
+            ></div>
+        </div>
+
         <p id="missatge-subscripcio" role="status" aria-live="polite"></p>
     </form>
 
@@ -38,6 +48,13 @@
         Pots donar-te de baixa en qualsevol moment.
     </p>
 </section>
+
+<script
+    is:inline
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer
+></script>
 
 <style>
     .subscripcio {
@@ -116,6 +133,12 @@
         opacity: 0.8;
     }
 
+    .verificacio {
+        display: flex;
+        justify-content: center;
+        margin-top: 12px;
+    }
+
     .nota {
         margin-top: 25px;
         font-style: italic;
@@ -165,6 +188,13 @@
 
         const dades = new FormData(formulari);
         const boto = formulari.querySelector("button");
+        const token = dades.get("cf-turnstile-response");
+
+        if (!token) {
+            missatge.textContent =
+                "Espera uns instants perquè es complete la verificació de seguretat.";
+            return;
+        }
 
         if (boto) boto.disabled = true;
 
@@ -178,7 +208,8 @@
                 },
                 body: JSON.stringify({
                     email: dades.get("email"),
-                    consentiment: dades.get("consentiment") === "on"
+                    consentiment: dades.get("consentiment") === "on",
+                    token: token
                 })
             });
 
@@ -196,6 +227,16 @@
                 "No s'ha pogut completar la sol·licitud. Torna-ho a intentar més tard.";
         } finally {
             if (boto) boto.disabled = false;
+
+            const turnstile = (
+                window as Window & {
+                    turnstile?: {
+                        reset: (selector: string) => void
+                    }
+                }
+            ).turnstile;
+
+            turnstile?.reset(".cf-turnstile");
         }
     });
 </script>
