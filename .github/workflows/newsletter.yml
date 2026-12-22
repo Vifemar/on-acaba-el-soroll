@@ -1,0 +1,28 @@
+name: Butlletí automàtic
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+jobs:
+  newsletter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+
+    steps:
+      - name: Comprovar publicacions noves
+        env:
+          ADMIN_SYNC_KEY: ${{ secrets.ADMIN_SYNC_KEY }}
+        run: |
+          curl --silent --show-error --fail-with-body \
+            --max-time 90 \
+            --request POST \
+            --header "Authorization: Bearer $ADMIN_SYNC_KEY" \
+            https://onacabaelsoroll.cat/api/newsletter-send
