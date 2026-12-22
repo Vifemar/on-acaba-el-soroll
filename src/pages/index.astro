@@ -3,6 +3,7 @@
 import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 import DeixatTrobar from "../components/DeixatTrobar.astro";
+import Subscripcio from "../components/Subscripcio.astro";
 
 const entrades = (await getCollection("entrades")).map((item) => ({
     ...item,
@@ -118,6 +119,8 @@ const formatData = (data) =>
 
             </section>
         )}
+
+        <Subscripcio />
 
     </main>
 
