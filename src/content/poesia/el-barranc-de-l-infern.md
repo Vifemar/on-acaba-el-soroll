@@ -10,7 +10,8 @@ description: >-
 Hi ha llocs on la terra s'obri
 com si guardara una ferida antiga,
 on l'aigua ha escrit, sobre la pedra,
-tot allò que el temps encara no ha sabut esborrar.
+tot allò que el temps 
+encara no ha sabut esborrar.
 
 Baixàrem a l'infern
 sense més pecats que les presses,
