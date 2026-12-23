@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Generador de targetes · On acaba el soroll</title>
+
+<style>
+body {
+    background: #f3f0e8;
+    color: #393630;
+    font-family: Georgia, serif;
+    margin: 0;
+    padding: 24px;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+}
+
+h1 {
+    font-weight: normal;
+    text-align: center;
+}
+
+.editor {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+}
+
+select, textarea, input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    font: inherit;
+    background: #faf8f3;
+    border: 1px solid #ccc6bb;
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+    border: 1px solid #ccc6bb;
+}
+
+button {
+    background: #393630;
+    color: #f3f0e8;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    margin: 12px 6px 6px 0;
+}
+
+@media(max-width:700px) {
+    .editor {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<h1>On acaba el soroll</h1>
+<p style="text-align:center;">Generador de targetes literàries</p>
+
+<div class="editor">
+
+<section>
+
+<label>Selecciona una publicació</label>
+<select id="publicacio"></select>
+
+<label>Categoria</label>
+<input id="categoria">
+
+<label>Títol</label>
+<input id="titol">
+
+<label>Fragment literari</label>
+<textarea id="fragment"></textarea>
+
+<label>Text per a Instagram</label>
+<textarea id="instagram"></textarea>
+
+<button id="copiar">Copiar text</button>
+<button id="descarregar">Descarregar imatge</button>
+
+<p id="estat" role="status"></p>
+
+</section>
+
+<section>
+<canvas id="targeta" width="1080" height="1350"></canvas>
+</section>
+
+</div>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const canvas = $("targeta");
+const ctx = canvas.getContext("2d");
+
+const logo = new Image();
+logo.src = "/lluna-logo.png";
+logo.onload = dibuixar;
+
+let publicacions = [];
+
+function linies(text, ample) {
+    const resultat = [];
+
+    for (const paragraf of text.split("\n")) {
+        let actual = "";
+
+        for (const paraula of paragraf.split(/\s+/)) {
+            const prova = actual
+                ? actual + " " + paraula
+                : paraula;
+
+            if (ctx.measureText(prova).width > ample && actual) {
+                resultat.push(actual);
+                actual = paraula;
+            } else {
+                actual = prova;
+            }
+        }
+
+        resultat.push(actual);
+    }
+
+    return resultat;
+}
+
+function escriure(text, y, mida, altura, maxim, cursiva = false) {
+
+    ctx.font = `${cursiva ? "italic " : ""}${mida}px Georgia`;
+
+    let files = linies(text, 860);
+
+    if (files.length > maxim) {
+        files = files.slice(0, maxim);
+        files[maxim - 1] += "…";
+    }
+
+    files.forEach((fila, i) => {
+        ctx.fillText(fila, 540, y + i * altura, 860);
+    });
+}
+
+function dibuixar() {
+
+    ctx.fillStyle = "#f3f0e8";
+    ctx.fillRect(0, 0, 1080, 1350);
+
+    ctx.fillStyle = "#393630";
+    ctx.textAlign = "center";
+
+    if (logo.complete && logo.naturalWidth) {
+        ctx.drawImage(logo, 495, 65, 90, 90);
+    }
+
+    ctx.font = "25px Georgia";
+    ctx.fillText("ON ACABA EL SOROLL", 540, 200);
+
+    ctx.strokeStyle = "#ccc6bb";
+    ctx.beginPath();
+    ctx.moveTo(110, 245);
+    ctx.lineTo(970, 245);
+    ctx.stroke();
+
+    ctx.font = "26px Georgia";
+    ctx.fillStyle = "#77716a";
+    ctx.fillText(
+        $("categoria").value.toUpperCase(),
+        540, 330, 860
+    );
+
+    ctx.fillStyle = "#393630";
+
+    escriure($("titol").value, 430, 64, 76, 3);
+
+    escriure($("fragment").value, 700, 39, 49, 9, true);
+
+    ctx.font = "italic 25px Georgia";
+    ctx.fillText("Vicent Ferrero Martínez", 540, 1190);
+
+    ctx.beginPath();
+    ctx.moveTo(110, 1230);
+    ctx.lineTo(970, 1230);
+    ctx.stroke();
+
+    ctx.font = "25px Georgia";
+    ctx.fillText("onacabaelsoroll.cat", 540, 1290);
+}
+
+function seleccionar() {
+
+    const p = publicacions[$("publicacio").value];
+
+    if (!p) return;
+
+    $("titol").value = p.title;
+
+    const tipus = p.type === "poesia"
+        ? "Poesia"
+        : p.type === "arxiu-sonor"
+            ? "Arxius sonors"
+            : "Prosa";
+
+    $("categoria").value = [tipus, p.category]
+        .filter(Boolean).join(" · ");
+
+    $("fragment").value = String(
+        p.excerpt || p.description || ""
+    )
+    .split("\n")
+    .filter(linia => !/^\s*#{1,6}\s/.test(linia))
+    .join("\n")
+    .trim();
+
+    const hashtag = p.type === "poesia"
+        ? "#PoesiaEnValencià"
+        : p.type === "arxiu-sonor"
+            ? "#ArxiusSonors"
+            : "#Prosa";
+
+    $("instagram").value =
+        p.title + "\n\n" +
+        (p.description || "") + "\n\n" +
+        "Disponible a onacabaelsoroll.cat\n" +
+        "Enllaç en la biografia.\n\n" +
+        "#OnAcabaElSoroll #LiteraturaValenciana " +
+        hashtag;
+
+    dibuixar();
+}
+
+async function carregar() {
+
+    try {
+        const resposta = await fetch("/api/publicacions.json");
+
+        if (!resposta.ok) throw new Error();
+
+        publicacions = await resposta.json();
+
+        publicacions.sort(
+            (a,b) => new Date(b.date) - new Date(a.date)
+        );
+
+        publicacions.forEach((p,i) => {
+            const opcio = document.createElement("option");
+            opcio.value = i;
+            opcio.textContent = p.title;
+            $("publicacio").appendChild(opcio);
+        });
+
+        seleccionar();
+
+    } catch {
+        $("estat").textContent =
+            "No s'han pogut carregar les publicacions.";
+    }
+}
+
+$("publicacio").addEventListener("change", seleccionar);
+
+["categoria","titol","fragment"].forEach(id => {
+    $(id).addEventListener("input", dibuixar);
+});
+
+$("copiar").onclick = async () => {
+    try {
+        await navigator.clipboard.writeText($("instagram").value);
+        $("estat").textContent = "Text copiat.";
+    } catch {
+        $("instagram").select();
+        $("estat").textContent = "Copia el text seleccionat.";
+    }
+};
+
+$("descarregar").onclick = () => {
+    const enllac = document.createElement("a");
+    enllac.download = "on-acaba-el-soroll.png";
+    enllac.href = canvas.toDataURL("image/png");
+    enllac.click();
+};
+
+carregar();
+</script>
+
+</body>
+</html>
