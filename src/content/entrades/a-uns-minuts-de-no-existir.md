@@ -2,7 +2,11 @@
 title: A uns minuts de no existir
 date: 2026-12-29
 category: El món
-description: Ke
+description: >-
+  Una reflexió sobre l'atzar, les coincidències improbables i les persones que
+  ens han convertit en qui som. Sobre totes les vides que hauríem pogut viure i
+  la vertiginosa possibilitat que allò que més estimem haguera pogut no existir
+  mai.
 ---
 ### A uns minuts de no existir
 
