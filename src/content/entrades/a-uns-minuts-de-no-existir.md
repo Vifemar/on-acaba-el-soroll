@@ -8,8 +8,6 @@ description: >-
   la vertiginosa possibilitat que allò que més estimem haguera pogut no existir
   mai.
 ---
-### A uns minuts de no existir
-
 Em fascina i m'espanta, a parts iguals, pensar que algunes de les persones que més profundament m'han transformat haurien pogut no existir mai per a mi. Que hauria bastat una vesprada de pluja, un tren perdut o la covardia de no escriure un missatge perquè la meua vida fora una altra. I que, probablement, hauria sigut incapaç de trobar a faltar tot allò que ara em resultaria impossible imaginar no haver viscut.
 
 Tenim el costum d'atribuir una certa lògica a les nostres biografies. Les contem com si hi haguera un fil conductor, una successió ordenada de decisions que ens ha portat fins ací. Ens agrada pensar que som els arquitectes de la nostra existència, quan potser no som més que uns paletes prou improvisats que intenten construir alguna cosa decent amb els materials que l'atzar els ha deixat a les mans. I, damunt, tenim la poca vergonya de mirar l'edifici acabat i assegurar que era exactament això el que volíem construir.
