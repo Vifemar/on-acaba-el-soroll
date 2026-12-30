@@ -30,7 +30,7 @@ I resulta que, de vegades, ens estem jugant la biografia en eixa estupidesa.
 
 Perquè l'atzar ens posa davant de determinades possibilitats, però som nosaltres els qui decidim què fer-ne. Entre la casualitat de trobar algú i la voluntat de quedar-nos hi ha un espai immens. No tot és fortuna. També hi ha valentia, curiositat, vulnerabilitat i una certa predisposició a fer el ridícul. Cal atrevir-se a alterar la trajectòria. Cal arriscar-se que algú no ens responga, que no ens entenga o que no senta el mateix.
 
-I hi ha una asimetria terrible entre trobar una persona i perdre-la. Quan encara no la coneixem, la seua absència no ens pesa. No ocupa cap lloc. Però, una vegada ha entrat en la nostra vida, les coses canvien. Ens modifica el vocabulari, els gustos, les rutines, la manera de mirar determinats paisatges. Ens deixa cançons, expressions, preguntes i manies que abans no teníem.
+I hi ha una asimetria terrible entre no trobar una persona i perdre-la. Quan encara no la coneixem, la seua absència no ens pesa. No ocupa cap lloc. Però, una vegada ha entrat en la nostra vida, les coses canvien. Ens modifica el vocabulari, els gustos, les rutines, la manera de mirar determinats paisatges. Ens deixa cançons, expressions, preguntes i manies que abans no teníem.
 
 És possible que algú desaparega de la nostra vida i, malgrat això, continue intervenint en ella cada dia, sense saber-ho. En un llibre que llegim, en una decisió que prenem, en una expressió que se'ns escapa o en la manera com aprenem a estimar els altres. No es tracta necessàriament de nostàlgia. És una qüestió d'identitat. Oblidar completament algunes persones exigiria desmuntar-nos, peça a peça, i intentar esbrinar quines parts de nosaltres existien abans que arribaren.
 
